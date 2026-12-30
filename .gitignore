@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Local Claude Code settings that belong to one machine
+.claude/settings.local.json
+
+# The site keeps its own list in site/.gitignore:
+# node_modules, the built pages, the Vercel link, and the passphrase.
