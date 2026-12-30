@@ -126,6 +126,14 @@ The Caramelt toner and the open Caramelt butter together on knitwear, with coffe
 - One of our own earlier results can be attached to carry a look across pictures: "Image 4 is the look of this photograph: take from it [the jumper, the mug, the light]. The arrangement and the camera angle are new." Knock's picture stays as the source of truth for each label.
 - A prop that might carry writing gets a lock too: "The saucer, the mug and the baking paper carry no words or marks."
 
+## One layout across scents, and taking a thing out (Dec 30, 2026)
+
+The Caramelt pair picture was turned into a Seoul Vanilla pair, and into a Caramelt toner alone. Both usable first time. Links in `PROGRESS.md`.
+
+- **The same layout for another scent.** Attach the finished picture last and write: "Image 3 is the look and the layout of this photograph: take from it the camera angle, the soft daylight, the chunky knitwear, where each thing lies, the mug and the saucer. Do not include its bottle, its jar, its lid, its [foods], and none of its lettering. The products, the colours and the food are new, as described below." Then write every block in full for the new scent.
+- **Swap each thing for the new scent's own.** Caramelt to Seoul Vanilla: rust-brown jumper to butter yellow, grey knit to cream, coffee to foamed vanilla milk, cinnamon roll to a cream-filled brioche bun, cinnamon stick to two vanilla pods, caramel cubes to pale vanilla fudge cubes, brown lid to pale butter-yellow lid, caramel-beige butter to pale ivory-yellow butter.
+- **To take something out, edit the finished picture; do not make it again.** The finished picture is the only reference. "Edit this photograph. Remove [the thing] from [where]. Where it was, continue [the surface] naturally ... Keep everything else exactly as it is, unchanged:" followed by a list that names the product, its lettering line by line, and each prop. Same model, same shape and size, 2 credits.
+
 ## Lessons from test 1 (Dec 30, 2026)
 
 Four food panels on Seedream 4.5; three usable. Details in `PROGRESS.md`.

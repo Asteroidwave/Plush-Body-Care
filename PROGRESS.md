@@ -7,12 +7,41 @@ Newest first. Add an entry each time you stop: the date, who, what was done, wha
 - **Now:** the research is written and the first Higgsfield test is done. The work waits on Sandy's reference photos and choices (next line), and on Pinterest.
 - **Next:** test the Seoul Vanilla packs the same way, then write the shot list (`PLAN.md`, 3.3). Sandy has the body butter (200 ml) and the mini toners (100 ml) in hand, not the 300 ml sizes; her photos of those two are still wanted, because the mini is a different shape from the 300 ml toner and no plain single picture of it was found online.
 - **Pinterest is put off to Dec 31 or later.** Brian's sign-in was blocked on Dec 30. He said it was his own accident. The research pass typed nothing into the login form, but it loaded 11 Pinterest pages in the tab he was signing in on, and may have added to the block. Next time Brian signs in first in his own tab, then the searches run. When it works again, the searches to run are: "skincare food aesthetic product photography", "body care product photography dessert", "body butter product photography food", "bubbly playful skincare branding", "fun skincare brand identity packaging", "k-beauty instagram feed aesthetic", "dessert themed beauty campaign". Add what they show to the study (`PLAN.md`, step 1.9).
-- **Higgsfield:** connected and tested (entries below). Food panels work on Seedream 4.5; the product in a scene keeps its lettering on Nano Banana 2.1, for the 300 ml toners and both body butters. An open jar, a cosy scene from a mood photo, and the toner and butter together in one picture also work (entries below). 928.5 credits left on Dec 30. **Spend as few credits as possible: they must last the month.** Not yet tested: the minis, the boxed sets, the washes.
+- **Higgsfield:** connected and tested (entries below). Food panels work on Seedream 4.5; the product in a scene keeps its lettering on Nano Banana 2.1, for the 300 ml toners and both body butters. An open jar, a cosy scene from a mood photo, and the toner and butter together in one picture also work (entries below). 924.5 credits left on Dec 30. **Spend as few credits as possible: they must last the month.** Not yet tested: the minis, the boxed sets, the washes.
 - **Still open with Brian and Sandy:** `PLAN.md`, step 0.1.
 - **Selling (Track C):** the plan for January to April 2027 is written in `business/`; start at `business/quarter-1-2027.md`. Next there: Sandy and Brian answer its eleven questions; the set-up week runs Dec 31 to Jan 7; prices are fixed when the parcel clears about Jan 15; `business/february-2027.md` is written by about Jan 25. **The biggest open risk is customs on the first parcel** (`business/stock-and-money.md`).
 - **GitHub:** this folder is its own private repository, https://github.com/Asteroidwave/Plush-Body-Care. **A push to `main` now updates the website by itself.** Commit and push when a piece of work is finished (`README.md`, *Git and GitHub*).
 - **The planning website is live:** https://plush-planning.vercel.app, locked with the passphrase in `site/.passphrase`. It updates when `main` is pushed to GitHub.
 - **Tracker and February:** `business/plush-tracker.xlsx` and `business/february-2027.md` are written (entry below). The tracker has not been opened in Excel or Google Sheets yet. February is written on assumptions and is revised on Jan 31.
+
+## 2026-12-30, Claude Code: the Seoul Vanilla pair, and the Caramelt toner alone
+
+The same chat as the two entries below.
+
+**Asked for:** the same cosy picture for Seoul Vanilla, and the butter taken out of the Caramelt one. The message could be read two ways, so Brian was asked; he chose: a Seoul Vanilla toner and open butter together, plus the Caramelt picture made again without the butter.
+
+**Done.** Two pictures on Nano Banana 2.1, 3:4 at 2K, quoted first. 4 credits. Balance 924.5. Both usable first time.
+
+| Products | Scene | How it was made | Picture | Result |
+|---|---|---|---|---|
+| Melt in Body Toner, Seoul Vanilla, 300 ml, and Firming Body Butter, Seoul Vanilla, 200 ml, open and scooped | The Caramelt layout in butter yellow and cream: the bottle lying on a butter-yellow jumper, the open jar to its right with its yellow lid upside down in front, a mug of foamed vanilla milk on the silver saucer, a cream-filled brioche bun on baking paper with two vanilla pods, three cubes of pale vanilla fudge round the bottle | A new picture. References: Knock's picture of the two Seoul Vanilla products, Knock's front picture of the jar on a smear of butter, and the Caramelt pair below for the layout and look | [open](https://d8j0ntlcm91z4.cloudfront.net/user_3O35gE99icIK3pU2g1M9bHVcZ1g/hf_20261230_174113_cc3e6a0f-67b5-427c-bdd6-e1ad88b4da2a.png) | **Usable.** "MELT IN / BODY / TONER / Seoul Vanilla", the raised "Knock," and "FIRMING BODY / BUTTER / Seoul Vanilla" all correct, read at full size. No Caramelt lettering or food came across from the layout picture |
+| Melt in Body Toner, Caramelt, 300 ml, alone | The Caramelt pair below with the jar and lid gone, the jumper continued where they were, and a fourth caramel cube there | An edit of the pair picture, which was the only reference | [open](https://d8j0ntlcm91z4.cloudfront.net/user_3O35gE99icIK3pU2g1M9bHVcZ1g/hf_20261230_174129_f86d1a52-39a2-4266-8ae5-c6699dfa5c6b.png) | **Usable.** The bottle, its lettering, the roll, the mug and the saucer are unchanged to the eye. "Melt in Body Toner / Caramelt" and the raised "Knock," correct, read at full size |
+
+**Learned** (also in `prompts/prompt-rules.md`)
+
+- **A finished picture can be the layout for another scent.** Attach it as "the look and the layout", list what not to take from it (its bottle, jar, lid, foods and lettering), then describe the new products, colours and foods in full. Nothing leaked.
+- **Taking a thing out is an edit, not a new picture.** With the finished picture as the only reference, "Remove ... Keep everything else exactly as it is", and the lettering named in the keep list, the rest came back unchanged.
+- The Seoul Vanilla translation of the Caramelt set: butter-yellow jumper for rust brown, vanilla milk for coffee, a cream bun for the cinnamon roll, vanilla pods for the cinnamon stick, vanilla fudge for caramel cubes.
+
+**Checked, and how**
+
+- Both were downloaded, looked at whole, then cropped at full size over every line of lettering and read against Knock's reference pictures.
+
+**Not checked**
+
+- On the Seoul Vanilla jar the red of the label is a little darker than the red on the bottle, and darker than in Knock's picture. Compare with the real jar.
+- In both pictures the comma after "Knock" sits at the very edge of the bottle, and there are faint unreadable scuff-like marks on the underside rim of the bottle's base. Neither shows at the size of a post; look on a phone.
+- The butter colours, and the size of the jar beside the bottle, are still estimates.
 
 ## 2026-12-30, Claude Code: the Caramelt toner and butter together
 
