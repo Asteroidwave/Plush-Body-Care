@@ -6,3 +6,7 @@
 
 # The site keeps its own list in site/.gitignore:
 # node_modules, the built pages, the Vercel link, and the passphrase.
+
+# The link to the Vercel project, and local env files. One machine only.
+.vercel/
+.env*

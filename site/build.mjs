@@ -1,6 +1,7 @@
 // Builds the private Plush planning site into ./dist.
 // Source of truth: the markdown files in ../business, ../research, ../prompts, ../README.md, ../PLAN.md.
-// Every page is encrypted with the passphrase in ./.passphrase (never committed); the browser unlocks it.
+// Every page is encrypted with the passphrase; the browser unlocks it. The passphrase comes from
+// ./.passphrase on this Mac (never committed), or from the PLUSH_PASSPHRASE secret when Vercel builds.
 // Run: npm run build
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,7 +47,9 @@ bySrc.set('plush-tracker.xlsx', pages.find((p) => p.slug === 'tracker'));
 // ---------------------------------------------------------------- the lock
 const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 const passFile = path.join(here, '.passphrase');
-if (!fs.existsSync(passFile)) {
+const fromEnv = process.env.PLUSH_PASSPHRASE;
+if (!fromEnv && process.env.VERCEL) throw new Error('PLUSH_PASSPHRASE is not set for this Vercel project. Refusing to build an unlocked or wrongly locked site.');
+if (!fromEnv && !fs.existsSync(passFile)) {
   // Five random everyday words. Written to a file, never printed.
   const words = fs.readFileSync('/usr/share/dict/words', 'utf8').split('\n').filter((w) => /^[a-z]{4,7}$/.test(w));
   const pick = Array.from({ length: 5 }, () => words[crypto.randomInt(words.length)]);
@@ -55,7 +58,7 @@ if (!fs.existsSync(passFile)) {
 }
 // PLUSH_PREVIEW_PASSPHRASE builds a throwaway copy for looking at locally. Never deploy a build made with it.
 const preview = process.env.PLUSH_PREVIEW_PASSPHRASE;
-const passphrase = norm(preview || fs.readFileSync(passFile, 'utf8'));
+const passphrase = norm(preview || fromEnv || fs.readFileSync(passFile, 'utf8'));
 if (preview) console.log('PREVIEW BUILD: locked with the preview passphrase, not the real one. Rebuild before deploying.');
 if (passphrase.length < 12) throw new Error('The passphrase in site/.passphrase is too short. Use at least four words.');
 const lockFile = path.join(here, 'lock.json');
@@ -436,16 +439,5 @@ fs.copyFileSync(path.join(here, 'node_modules/@fontsource-variable/fredoka/files
 fs.copyFileSync(path.join(here, 'node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2'), path.join(dist, 'assets/fonts/nunito.woff2'));
 fs.writeFileSync(path.join(dist, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 fs.writeFileSync(path.join(dist, '404.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Plush planning</title><link rel="stylesheet" href="/assets/styles.css?v=${assetV}"></head><body><div class="lock"><div class="lock-card"><h1><span class="wordmark">plush</span> planning</h1><p>Nothing is served at this address.</p><p><a class="pill pill-solid" href="/">Go to the start</a></p></div></div></body></html>\n`);
-fs.writeFileSync(path.join(dist, 'vercel.json'), JSON.stringify({
-  trailingSlash: true,
-  headers: [{ source: '/(.*)', headers: [
-    { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
-    { key: 'Referrer-Policy', value: 'no-referrer' },
-    { key: 'X-Content-Type-Options', value: 'nosniff' },
-  ] }],
-}, null, 2) + '\n');
-// The link to the Vercel project lives in site/.vercel; dist is wiped on every build, so copy it in.
-const linkFile = path.join(here, '.vercel/project.json');
-if (fs.existsSync(linkFile)) { fs.mkdirSync(path.join(dist, '.vercel'), { recursive: true }); fs.copyFileSync(linkFile, path.join(dist, '.vercel/project.json')); }
 fs.writeFileSync(path.join(dist, '.build-kind'), preview ? 'preview\n' : 'real\n');
 console.log(`Built ${count} pages, ${search.length} search entries, into site/dist.`);

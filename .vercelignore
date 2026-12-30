@@ -1,0 +1,11 @@
+# What the Vercel tool must never upload when deploying from this folder.
+# (When this file exists, Vercel does not read .gitignore, so everything is listed here.)
+.git
+.DS_Store
+.claude
+.vercel
+.env*
+site/.passphrase
+site/node_modules
+site/dist
+site/.vercel

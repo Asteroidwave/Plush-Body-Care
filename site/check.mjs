@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(here, 'dist');
 const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ');
-const pass = norm(fs.readFileSync(path.join(here, '.passphrase'), 'utf8'));
+const pass = norm(process.env.PLUSH_PASSPHRASE || fs.readFileSync(path.join(here, '.passphrase'), 'utf8'));
 const lock = JSON.parse(fs.readFileSync(path.join(here, 'lock.json'), 'utf8'));
 const { subtle } = globalThis.crypto;
 // the same steps the browser takes
@@ -16,7 +16,7 @@ const key = await subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
 const open = async (buf) => Buffer.from(await subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12)));
 
 const files = [];
-(function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { if (f.name === '.vercel') continue; const p = path.join(d, f.name); f.isDirectory() ? walk(p) : files.push(p); } })(dist);
+(function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); f.isDirectory() ? walk(p) : files.push(p); } })(dist);
 const pages = new Map(); let problems = 0;
 const say = (m) => { problems++; console.log('PROBLEM:', m); };
 for (const f of files.filter((f) => f.endsWith('index.html'))) {

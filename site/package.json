@@ -7,11 +7,14 @@
     "build": "node build.mjs",
     "serve": "node serve.mjs",
     "check": "node check.mjs",
-    "deploy": "npm run build && npm run check && vercel deploy dist --prod --yes --scope rithos-projects"
+    "deploy": "npm run build && npm run check && cd .. && vercel deploy --prod --yes --scope rithos-projects"
   },
   "dependencies": {
     "@fontsource-variable/fredoka": "^5.0.0",
     "@fontsource-variable/nunito": "^5.0.0",
     "markdown-it": "^14.1.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
