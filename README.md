@@ -160,7 +160,20 @@ Sources: [YesStyle's Knock page](https://www.yesstyle.com/en/knock/list.html/bpt
 - **Other brands' pictures are for study.** Record a link and what was seen. Do not save their pictures into this folder, and do not post them.
 - **Plush is a reseller of Knock, not its distributor.** Wording and pictures must not suggest an official tie.
 - **No customer names or phone numbers** in these files.
-- This folder is inside the Sandstones git repository. Nothing is committed or pushed unless Brian asks.
+- This folder is its own git repository since Dec 30, 2026: see *Git and GitHub* below. The Sandstones repository ignores it.
+
+## Git and GitHub
+
+- **The repository:** https://github.com/Asteroidwave/Plush-Body-Care, private, on Brian's GitHub account. Made on Dec 30, 2026 at Brian's request, from this folder alone. GitHub does not allow spaces in a name, so "Plush Body Care" became `Plush-Body-Care`.
+- **It is separate from Sandstones.** The folder still sits inside the Sandstones project on this Mac, but it has its own `.git`, and the Sandstones repository lists `Plush Body Care/` in its `.gitignore`. A push here publishes nothing: the Sandstones site and its `main` branch are untouched.
+- **What is not in it:** the site's passphrase (`site/.passphrase`), the built pages (`site/dist`), `node_modules`, and the Vercel link (`site/.vercel`). A fresh copy from GitHub therefore cannot deploy the site until the passphrase file is put back.
+- **Keeping it current.** Brian said on Dec 30, 2026: "we will update it regularly". Claude's reading of that: when a piece of Plush work is finished, commit it and push it, and run `npm run deploy` in `site/` if a plan file changed. If Brian means something else, his word replaces this line.
+- **Commit messages** follow `../../.cursor/rules/commit-messages.mdc`: the summary only, no tag or attribution.
+- **Vercel is not connected to this repository.** The site is uploaded from this Mac by `npm run deploy`, because the pages are locked with the passphrase before they leave it. Connecting the two would mean keeping the passphrase at Vercel; that has not been asked for.
+
+```bash
+cd "Plush Body Care" && git add -A && git commit -m "What changed, in one line." && git push
+```
 
 ## Open questions
 

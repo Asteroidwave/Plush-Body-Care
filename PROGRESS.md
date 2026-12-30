@@ -10,6 +10,7 @@ Newest first. Add an entry each time you stop: the date, who, what was done, wha
 - **Higgsfield:** connected and tested (entries below). Food panels work on Seedream 4.5; the product in a scene keeps its lettering on Nano Banana 2.1, for the 300 ml toners and both body butters. An open jar, a cosy scene from a mood photo, and the toner and butter together in one picture also work (entries below). 928.5 credits left on Dec 30. **Spend as few credits as possible: they must last the month.** Not yet tested: the minis, the boxed sets, the washes.
 - **Still open with Brian and Sandy:** `PLAN.md`, step 0.1.
 - **Selling (Track C):** the plan for January to April 2027 is written in `business/`; start at `business/quarter-1-2027.md`. Next there: Sandy and Brian answer its eleven questions; the set-up week runs Dec 31 to Jan 7; prices are fixed when the parcel clears about Jan 15; `business/february-2027.md` is written by about Jan 25. **The biggest open risk is customs on the first parcel** (`business/stock-and-money.md`).
+- **GitHub:** this folder is its own private repository, https://github.com/Asteroidwave/Plush-Body-Care. Commit and push when a piece of work is finished (`README.md`, *Git and GitHub*).
 - **The planning website is live:** https://plush-planning.vercel.app, locked with the passphrase in `site/.passphrase`. Rebuild and upload with `npm run deploy` in `site/` after the plan files change (entry below).
 - **Tracker and February:** `business/plush-tracker.xlsx` and `business/february-2027.md` are written (entry below). The tracker has not been opened in Excel or Google Sheets yet. February is written on assumptions and is revised on Jan 31.
 
@@ -73,6 +74,30 @@ The two mood photos are in the Higgsfield library as `4cb4238f-e8d0-4871-a253-73
 - The sizes given in the prompts (jar about 6 cm tall and 9 cm wide, bottle about 16 cm tall) were estimated, not measured.
 - Nothing was compared with a real jar or bottle, or looked at on a phone.
 - The first-try toner picture is still in the Higgsfield library. It was not deleted.
+
+## 2026-12-30, Claude Code: Plush gets its own GitHub repository
+
+The same chat as the entries below.
+
+**Asked for:** the Plush work as its own repository on Brian's GitHub, with only what is in the Plush folder, named Plush Body Care, private, and kept updated regularly.
+
+**Done**
+
+- `git init` in this folder, branch `main`. First commit: 32 files (the notes, `business/`, `research/`, `prompts/`, the site's source, the tracker).
+- Created https://github.com/Asteroidwave/Plush-Body-Care as a private repository and pushed. GitHub turned the spaces in the name into hyphens.
+- Added `Plush Body Care/` to the Sandstones repository's `.gitignore`, and a line in the Sandstones `CLAUDE.md`, so Sandstones never commits this folder.
+- `README.md` has a new section, *Git and GitHub*, with the routine.
+
+**Checked, and how**
+
+- Before the first commit: searched the folder for keys, tokens, passwords and phone numbers (none found), and listed every staged file.
+- GitHub reports the repository as private, with 32 files, and its `main` matches the local commit. The passphrase, the built pages, `node_modules` and the Vercel link are not in it.
+- The Vercel project still has no Git repository connected.
+
+**Not checked**
+
+- "Update it regularly" was read as: commit and push when a piece of Plush work is finished. Brian has not confirmed that reading.
+- Another chat was editing `PROGRESS.md` and `prompts/` this evening. The first commit took the files as they stood; anything that chat writes later needs its own commit.
 
 ## 2026-12-30, Claude Code: the calendar page
 
