@@ -1,20 +1,86 @@
 # Plush Body Care: progress
 
-Newest first. Add an entry each time you stop: the date, who, what was done, what was checked and how, and what was not checked. The plan is `PLAN.md`. The facts and open questions are in `README.md`.
+Newest first. Add an entry each time you stop: the date, **whose session it was**, what was done, what was checked and how, and what was not checked. The plan is `PLAN.md`. The facts and open questions are in `README.md`. The rules for this log are in `CLAUDE.md`.
+
+Every entry's heading carries a tag for the person the work was done with: `## 2026-12-31 [Sandra] the title` or `## 2026-12-31 [Brian] the title`. Every entry up to Dec 30, 2026 was Brian's.
+
+## Who was here last
+
+Update your own line each time you stop. Read the other person's line, and their entries since your last one, when you start.
+
+- **[Brian]** Dec 30, 2026. The quarter plan, January and February in full, the stock tracker, the planning website with its calendar, this repository, a push that updates the site by itself, and `CLAUDE.md` with the shared routine. In another chat the same day: the Higgsfield tests on the toners and body butters.
+- **[Sandra]** No session yet.
+
+## Left for the other person
+
+Asks and warnings from one person's session to the other's. Add a line with the date and your tag; the other person's Claude reads it at the start, acts or answers, and strikes it through when done.
+
+- Dec 30, 2026 **[Brian] to Sandra:** the eleven open questions in `business/quarter-1-2027.md` (*Questions for Sandy and Brian*) are yours to answer: prices, delivery, pay on delivery, the till, your hours, the Sandstones link. Write each answer beside its question with the date.
+- Dec 30, 2026 **[Brian] to Sandra:** after your first push, check that the website updated (`CLAUDE.md` says how). Vercel may refuse to build a commit from someone outside its team. If it does, write that here and Brian will sort it out.
 
 ## Where things stand
 
 - **Now:** the research is written and the first Higgsfield test is done. The work waits on Sandy's reference photos and choices (next line), and on Pinterest.
 - **Next:** test the Seoul Vanilla packs the same way, then write the shot list (`PLAN.md`, 3.3). Sandy has the body butter (200 ml) and the mini toners (100 ml) in hand, not the 300 ml sizes; her photos of those two are still wanted, because the mini is a different shape from the 300 ml toner and no plain single picture of it was found online.
 - **Pinterest is put off to Dec 31 or later.** Brian's sign-in was blocked on Dec 30. He said it was his own accident. The research pass typed nothing into the login form, but it loaded 11 Pinterest pages in the tab he was signing in on, and may have added to the block. Next time Brian signs in first in his own tab, then the searches run. When it works again, the searches to run are: "skincare food aesthetic product photography", "body care product photography dessert", "body butter product photography food", "bubbly playful skincare branding", "fun skincare brand identity packaging", "k-beauty instagram feed aesthetic", "dessert themed beauty campaign". Add what they show to the study (`PLAN.md`, step 1.9).
-- **Higgsfield:** connected and tested (entries below). Food panels work on Seedream 4.5; the product in a scene keeps its lettering on Nano Banana 2.1, for the 300 ml toners and both body butters. An open jar, a cosy scene from a mood photo, and the toner and butter together in one picture also work (entries below). 924.5 credits left on Dec 30. **Spend as few credits as possible: they must last the month.** Not yet tested: the minis, the boxed sets, the washes.
+- **Higgsfield:** connected and tested (entries below). Food panels work on Seedream 4.5; the product in a scene keeps its lettering on Nano Banana 2.1, for the 300 ml toners and both body butters. An open jar, a cosy scene from a mood photo, and the toner and butter together in one picture also work (entries below). 920.5 credits left on Dec 30. **Spend as few credits as possible: they must last the month.** Not yet tested: the minis, the boxed sets, the washes.
 - **Still open with Brian and Sandy:** `PLAN.md`, step 0.1.
 - **Selling (Track C):** the plan for January to April 2027 is written in `business/`; start at `business/quarter-1-2027.md`. Next there: Sandy and Brian answer its eleven questions; the set-up week runs Dec 31 to Jan 7; prices are fixed when the parcel clears about Jan 15; `business/february-2027.md` is written by about Jan 25. **The biggest open risk is customs on the first parcel** (`business/stock-and-money.md`).
 - **GitHub:** this folder is its own private repository, https://github.com/Asteroidwave/Plush-Body-Care. **A push to `main` now updates the website by itself.** Commit and push when a piece of work is finished (`README.md`, *Git and GitHub*).
 - **The planning website is live:** https://plush-planning.vercel.app, locked with the passphrase in `site/.passphrase`. It updates when `main` is pushed to GitHub.
 - **Tracker and February:** `business/plush-tracker.xlsx` and `business/february-2027.md` are written (entry below). The tracker has not been opened in Excel or Google Sheets yet. February is written on assumptions and is revised on Jan 31.
 
-## 2026-12-30, Claude Code: the Seoul Vanilla pair, and the Caramelt toner alone
+## 2026-12-30 [Brian] rules for both Claudes, and tags for who did what
+
+**Asked for:** Sandra is now a collaborator on the repository and will use her own Claude. Brian asked for a `CLAUDE.md` so her Claude loads the project's rules, for her Claude to update and document as his does, so each can see what the other did, and for tags saying whether Sandra or Brian did a piece of work.
+
+**Done**
+
+- `CLAUDE.md` at the top of the repository. It tells any Claude: find out whose session it is (from the git and GitHub names, or ask), pull, read the notes, **report what the other person did since last time**, log every stop in this file with a `[Sandra]` or `[Brian]` tag, commit, push, and check the site rebuilt. It also carries the Higgsfield credit rules, the passphrase rule and the rules that do not bend.
+- This file: every entry so far is tagged `[Brian]` (16 of them). Two new blocks at the top: *Who was here last*, one line a person, and *Left for the other person*, for asks and warnings between the two.
+- `npm run try` in `site/`: a trial build and check that needs no passphrase, so Sandra's Claude can test a change before pushing. `npm run build` no longer invents a passphrase on a machine that has none; it stops and says to use `npm run try`.
+- `README.md` and `site/README.md` point at the new file and the new command.
+
+**Checked, and how**
+
+- GitHub lists `sandramwende` with write access and no invitation waiting.
+- `npm run try` was run on this Mac and on a fresh copy of the repository with no passphrase file: 21 pages, no problems, and no passphrase file was created. On that copy `npm run build` stopped with the message.
+- The real build and check passed on this Mac afterwards.
+
+**Not checked**
+
+- Sandra's Claude has not run yet. Whether it follows `CLAUDE.md` as written will show in her first session.
+- Whether Vercel builds a push from Sandra. Vercel may only build commits from members of its team; that was not confirmed. It is noted under *Left for the other person*.
+- Another of Brian's chats was still adding Higgsfield entries tonight in the old heading style. Any it adds after this need the `[Brian]` tag.
+
+## 2026-12-30 [Brian] the pastry taken out of both pictures
+
+The same chat as the three entries below.
+
+**Asked for:** Brian said the cinnamon roll looks too AI: remove it from both pictures. Read as the last two pictures made, the Caramelt toner alone and the Seoul Vanilla pair (whose pastry was a cream bun).
+
+**Done.** Two edits on Nano Banana 2.1, 3:4 at 2K, quoted first. 4 credits. Balance 920.5. Both usable first time. **These two are the current versions.**
+
+| Picture | Change | Picture | Result |
+|---|---|---|---|
+| Melt in Body Toner, Caramelt, 300 ml, alone | The cinnamon roll and its baking paper removed; the cinnamon stick left on the jumper | [open](https://d8j0ntlcm91z4.cloudfront.net/user_3O35gE99icIK3pU2g1M9bHVcZ1g/hf_20261230_175334_c8acabcb-4217-4c21-a48e-ffeee9516534.png) | **Usable.** Lettering unchanged and correct, read at full size |
+| Seoul Vanilla toner and open butter | The cream bun and its baking paper removed; the two vanilla pods left on the jumper | [open](https://d8j0ntlcm91z4.cloudfront.net/user_3O35gE99icIK3pU2g1M9bHVcZ1g/hf_20261230_175345_46d79e57-cf8d-4809-9f29-79fee9b6a950.png) | **Usable.** Lettering on the bottle and the jar unchanged and correct, read at full size |
+
+**Learned** (also in `prompts/prompt-rules.md`)
+
+- **Brian finds a generated pastry "too AI".** Leave iced or cream-filled baked goods out of product scenes unless he asks. The drink, the spices and the small sweets (caramel or fudge cubes) were not objected to.
+- An edit of an edit held: the Caramelt picture has now been through two removals and its lettering still reads correctly.
+
+**Checked, and how**
+
+- Both were downloaded, looked at whole, and cropped at full size over every line of lettering.
+
+**Not checked**
+
+- The notes under the entry below still apply: the darker red on the vanilla jar, the comma at the edge of the bottle, the estimated butter colours and sizes. Not looked at on a phone.
+- The Caramelt pair with the butter and the roll, and the two versions with the pastry, are still in the Higgsfield library. Nothing was deleted.
+
+## 2026-12-30 [Brian] the Seoul Vanilla pair, and the Caramelt toner alone
 
 The same chat as the two entries below.
 
@@ -43,7 +109,7 @@ The same chat as the two entries below.
 - In both pictures the comma after "Knock" sits at the very edge of the bottle, and there are faint unreadable scuff-like marks on the underside rim of the bottle's base. Neither shows at the size of a post; look on a phone.
 - The butter colours, and the size of the jar beside the bottle, are still estimates.
 
-## 2026-12-30, Claude Code: the Caramelt toner and butter together
+## 2026-12-30 [Brian] the Caramelt toner and butter together
 
 The same chat as the entry below.
 
@@ -72,7 +138,7 @@ The same chat as the entry below.
 - The size of the jar beside the bottle, and the colour of the butter, are still estimates. Compare with the real packs.
 - Seven things in one frame is more than the "two foods and one prop" rule allows; Brian asked for it. Whether it reads on a phone was not checked.
 
-## 2026-12-30, Claude Code: two cosy Caramelt pictures from Brian's mood photos
+## 2026-12-30 [Brian] two cosy Caramelt pictures from Brian's mood photos
 
 **Asked for:** one picture for the Caramelt toner and one for the Caramelt body butter, the butter open, using the product pictures and two mood photos Brian sent: a latte in a mug on red-and-white striped bed linen, and a cup of coffee on brown and grey knitwear with a dry leaf, seen from above.
 
@@ -104,7 +170,7 @@ The two mood photos are in the Higgsfield library as `4cb4238f-e8d0-4871-a253-73
 - Nothing was compared with a real jar or bottle, or looked at on a phone.
 - The first-try toner picture is still in the Higgsfield library. It was not deleted.
 
-## 2026-12-30, Claude Code: a push now updates the website
+## 2026-12-30 [Brian] a push now updates the website
 
 The same chat as the entries below.
 
@@ -136,7 +202,7 @@ The same chat as the entries below.
 
 - Until tonight only this Mac held the passphrase, and Vercel received pages already locked. Now Vercel holds it as a secret. Brian was told this before he said yes.
 
-## 2026-12-30, Claude Code: Plush gets its own GitHub repository
+## 2026-12-30 [Brian] Plush gets its own GitHub repository
 
 The same chat as the entries below.
 
@@ -160,7 +226,7 @@ The same chat as the entries below.
 - "Update it regularly" was read as: commit and push when a piece of Plush work is finished. Brian has not confirmed that reading.
 - Another chat was editing `PROGRESS.md` and `prompts/` this evening. The first commit took the files as they stood; anything that chat writes later needs its own commit.
 
-## 2026-12-30, Claude Code: the calendar page
+## 2026-12-30 [Brian] the calendar page
 
 The same chat as the entries below.
 
@@ -183,7 +249,7 @@ The same chat as the entries below.
 - The turn at full speed, by eye, on a real phone or laptop. It was seen paused, not in motion.
 - A device set to "reduce motion" gets no turn, by design; that path was not tried.
 
-## 2026-12-30, Claude Code: the planning website
+## 2026-12-30 [Brian] the planning website
 
 The same chat as the two entries below.
 
@@ -218,7 +284,7 @@ The same chat as the two entries below.
 - The tracker download button was not clicked; the file behind it was checked by the build check.
 - The Vercel command-line tool on this Mac is now signed in to the account that owns "Ritho's projects" (Brian signed in during the chat).
 
-## 2026-12-30, Claude Code: the tracker, and February in full
+## 2026-12-30 [Brian] the tracker, and February in full
 
 The same chat as the quarter plan below.
 
@@ -243,7 +309,7 @@ The same chat as the quarter plan below.
 - The office delivery on Fri Feb 12, the cost of the wrap, and how long a 100 ml bottle lasts are assumptions, listed at the end of the February file.
 - The scripts that built and tested the tracker are in a temporary folder, not in the project. To change the tracker's structure later, edit the file itself.
 
-## 2026-12-30, Claude Code: the quarter plan, January to April 2027
+## 2026-12-30 [Brian] the quarter plan, January to April 2027
 
 A separate chat from the Higgsfield one below; the two ran on the same evening.
 
@@ -286,7 +352,7 @@ These are in `README.md`.
 - The Instagram pass opened story highlights on the three rivals' pages. Instagram warns that an account can see who viewed its story, so Brian's account may show as a viewer there. Two of its clicks landed on the edge of a home-feed post; it looked at the feed afterwards and saw nothing changed. Something was written to the clipboard once during a click.
 - No tracker sheet has been built (`PLAN.md`, S.8).
 
-## 2026-12-30, Claude Code: the other products, with lively scenes
+## 2026-12-30 [Brian] the other products, with lively scenes
 
 **Asked for:** Brian said to use as few credits as possible (the plan's credits must last the month; about two pictures a product is enough), to try the other products, and to stop making the backgrounds bland: put life and some fun into the pictures.
 
@@ -316,7 +382,7 @@ These are in `README.md`.
 - No reference exists yet for a single mini toner, the boxed sets, or the 100 ml washes that come in the sets. Those are 72 of the 112 pieces. Sandy has the minis and can photograph one.
 - The Whipping Milk Wash (2 pieces) and the Blending Oil (2 pieces) were left out to save credits.
 
-## 2026-12-30, Claude Code: tests 3 to 5, the harder scenes
+## 2026-12-30 [Brian] tests 3 to 5, the harder scenes
 
 **Done.** The three harder scenes from `prompts/prompt-rules.md`, on Nano Banana 2.1 (the best model in test 2), the same single reference picture of the Caramelt toner, 3:4 at 2K, two pictures a scene. 12 credits. Balance after all of today's tests: 942.5 (970 at the start; 27.5 spent on 16 pictures).
 
@@ -345,7 +411,7 @@ These are in `README.md`.
 - Hands, people, and more than one product in a picture have not been tried.
 - The pictures have not been looked at on a phone, at the size a buyer sees.
 
-## 2026-12-30, Claude Code: test 2, the product in a scene, three models
+## 2026-12-30 [Brian] test 2, the product in a scene, three models
 
 **Asked for:** Brian said to find Knock's plain product pictures online, use them as stand-ins for the photos Sandy would have taken, and generate with them. He also said what Sandy has in hand: the body butter (200 ml) and the mini toners (100 ml). She does not have the 300 ml toner or the 300 ml wash.
 
@@ -389,7 +455,7 @@ Other pictures found, not yet loaded: the [three mini toners together](https://c
 - Two pictures a model is too few to rank them firmly.
 - The reference is Knock's studio picture from the front only. The cap from above, the back and the sides have not been tested.
 
-## 2026-12-30, Claude Code: the Higgsfield connector, and test 1 (food panels)
+## 2026-12-30 [Brian] the Higgsfield connector, and test 1 (food panels)
 
 **Asked for:** Brian added the Higgsfield connector to this Claude account and the first test was run: food only, no product and no label.
 
@@ -425,7 +491,7 @@ Other pictures found, not yet loaded: the [three mini toners together](https://c
 - The collage itself: it needs Sandy's cut-out photo of the real product.
 - Tests 2 to 5 (the product in the scene): they need the reference photos.
 
-## 2026-12-30, Claude Code: the answers, the first study and the Higgsfield notes
+## 2026-12-30 [Brian] the answers, the first study and the Higgsfield notes
 
 **Asked for:** Brian confirmed the earlier request, answered most of the open questions, sent five screenshots of the YesStyle order, and asked for the research to start. Later in the same chat he sent a third Kenyan seller (daisiesstoreke), raised bringing products from the USA, signed in to Instagram in the browser pane so more could be seen, and asked for many more businesses, websites and Pinterest, with a fun and bubbly feel.
 
@@ -466,7 +532,7 @@ Other pictures found, not yet loaded: the [three mini toners together](https://c
 - Whether customs will charge anything on the parcel. Brian expects not; YesStyle's terms put any duty on the buyer. Its terms on resale were not read either. Kenya's import rules (`PLAN.md`, C.1 to C.3) are as they were: not checked with anyone.
 - The Vercel and Safaricom steps in Track B are still from general knowledge.
 
-## 2026-12-30, Claude Code: the folder, the saved context and the plan
+## 2026-12-30 [Brian] the folder, the saved context and the plan
 
 **Asked for:** a thorough plan for Plush's Instagram launch pictures (food styling, made in Higgsfield), a separate folder inside the Sandstones project, a progress file, and the context saved so another chat can pick it up. Brian also said he bought plush.co.ke on Safaricom Domains and will connect it to Vercel in another chat.
 

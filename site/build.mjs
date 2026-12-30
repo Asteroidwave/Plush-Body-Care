@@ -49,15 +49,11 @@ const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 const passFile = path.join(here, '.passphrase');
 const fromEnv = process.env.PLUSH_PASSPHRASE;
 if (!fromEnv && process.env.VERCEL) throw new Error('PLUSH_PASSPHRASE is not set for this Vercel project. Refusing to build an unlocked or wrongly locked site.');
-if (!fromEnv && !fs.existsSync(passFile)) {
-  // Five random everyday words. Written to a file, never printed.
-  const words = fs.readFileSync('/usr/share/dict/words', 'utf8').split('\n').filter((w) => /^[a-z]{4,7}$/.test(w));
-  const pick = Array.from({ length: 5 }, () => words[crypto.randomInt(words.length)]);
-  fs.writeFileSync(passFile, pick.join(' ') + '\n', { mode: 0o600 });
-  console.log('A new passphrase was written to site/.passphrase (not shown here).');
-}
-// PLUSH_PREVIEW_PASSPHRASE builds a throwaway copy for looking at locally. Never deploy a build made with it.
 const preview = process.env.PLUSH_PREVIEW_PASSPHRASE;
+if (!preview && !fromEnv && !fs.existsSync(passFile)) {
+  throw new Error('No passphrase on this machine. To test a change, run: npm run try. Only the Mac that holds site/.passphrase, and Vercel, build the real site.');
+}
+// PLUSH_PREVIEW_PASSPHRASE builds a throwaway copy for testing. Never deploy a build made with it.
 const passphrase = norm(preview || fromEnv || fs.readFileSync(passFile, 'utf8'));
 if (preview) console.log('PREVIEW BUILD: locked with the preview passphrase, not the real one. Rebuild before deploying.');
 if (passphrase.length < 12) throw new Error('The passphrase in site/.passphrase is too short. Use at least four words.');

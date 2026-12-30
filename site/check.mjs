@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(here, 'dist');
 const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ');
-const pass = norm(process.env.PLUSH_PASSPHRASE || fs.readFileSync(path.join(here, '.passphrase'), 'utf8'));
+// A trial build (npm run try) is locked with throwaway words and is checked with the same words.
+const trial = process.env.PLUSH_PREVIEW_PASSPHRASE;
+const pass = norm(trial || process.env.PLUSH_PASSPHRASE || fs.readFileSync(path.join(here, '.passphrase'), 'utf8'));
 const lock = JSON.parse(fs.readFileSync(path.join(here, 'lock.json'), 'utf8'));
 const { subtle } = globalThis.crypto;
 // the same steps the browser takes
@@ -50,7 +52,9 @@ const xlsx = await open(fs.readFileSync(path.join(dist, 'files/tracker.bin')));
 if (xlsx.subarray(0, 2).toString() !== 'PK') say('the tracker did not come back as a spreadsheet');
 if (!xlsx.equals(fs.readFileSync(path.join(here, '../business/plush-tracker.xlsx')))) say('the tracker in the site differs from business/plush-tracker.xlsx');
 for (const f of files) if (/\.(md|xlsx|passphrase)$/.test(f) || (path.basename(f).startsWith('.') && path.basename(f) !== '.build-kind')) say(`a source or secret file is in dist: ${f}`);
-if (fs.readFileSync(path.join(dist, '.build-kind'), 'utf8').trim() !== 'real') say('this is a preview build. Run npm run build before deploying');
+const kind = fs.readFileSync(path.join(dist, '.build-kind'), 'utf8').trim();
+if (trial && kind !== 'preview') say('PLUSH_PREVIEW_PASSPHRASE is set but dist holds a real build');
+if (!trial && kind !== 'real') say('this is a trial build. Run npm run build before deploying');
 const size = files.reduce((n, f) => n + fs.statSync(f).size, 0);
-console.log(`${pages.size} pages unlock, ${search.length} search entries, ${files.length} files, ${(size / 1024 / 1024).toFixed(1)} MB. ${problems ? problems + ' problem(s).' : 'No problems.'}`);
+console.log(`${trial ? 'TRIAL BUILD. ' : ''}${pages.size} pages unlock, ${search.length} search entries, ${files.length} files, ${(size / 1024 / 1024).toFixed(1)} MB. ${problems ? problems + ' problem(s).' : 'No problems.'}`);
 process.exit(problems ? 1 : 0);

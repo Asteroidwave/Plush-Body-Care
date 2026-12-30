@@ -2,12 +2,13 @@
 
 Start here. This folder is a separate business from Sandstones Jewelry. It sits inside the Sandstones project folder because Brian asked for that on Dec 30, 2026. Nothing in here touches the Sandstones app, its database or its task list.
 
-When Brian says "Plush" in any chat, read this file, then `PLAN.md`, then the top of `PROGRESS.md`.
+Sandra and Brian each work on this with their own Claude. `CLAUDE.md` holds the rules both follow. In any chat about Plush, read this file, then `PLAN.md`, then the top of `PROGRESS.md`.
 
 ## The files
 
 | File | What it holds |
 |---|---|
+| `CLAUDE.md` | The rules Claude loads by itself in Sandra's sessions and in Brian's: how to start, how to log, how to tag whose work it was, when to push. |
 | `README.md` | What the business is, the facts Brian has given, and the questions still open. Update it when a fact changes or a question is answered. |
 | `PLAN.md` | The work, in phases, with a status on each step. |
 | `PROGRESS.md` | The log, newest first. Add an entry each time you stop. |
@@ -167,8 +168,8 @@ Sources: [YesStyle's Knock page](https://www.yesstyle.com/en/knock/list.html/bpt
 - **The repository:** https://github.com/Asteroidwave/Plush-Body-Care, private, on Brian's GitHub account. Made on Dec 30, 2026 at Brian's request, from this folder alone. GitHub does not allow spaces in a name, so "Plush Body Care" became `Plush-Body-Care`.
 - **It is separate from Sandstones.** The folder still sits inside the Sandstones project on this Mac, but it has its own `.git`, and the Sandstones repository lists `Plush Body Care/` in its `.gitignore`. A push here publishes nothing: the Sandstones site and its `main` branch are untouched.
 - **What is not in it:** the site's passphrase (`site/.passphrase`), the built pages (`site/dist`), `node_modules`, and the Vercel link (`.vercel`). A fresh copy from GitHub can still update the site by pushing, since Vercel holds the passphrase; it cannot build the real site locally until the passphrase file is put back.
-- **Keeping it current.** Brian said on Dec 30, 2026: "we will update it regularly". Claude's reading of that: when a piece of Plush work is finished, commit it and push it. If Brian means something else, his word replaces this line.
-- **Commit messages** follow `../../.cursor/rules/commit-messages.mdc`: the summary only, no tag or attribution.
+- **Keeping it current.** Brian said on Dec 30, 2026: "we will update it regularly", and later the same day that Sandra's Claude should do the same: update and document, so each person can see what the other did. So both sessions commit and push when a piece of work is finished, and log it in `PROGRESS.md` with a `[Sandra]` or `[Brian]` tag. The routine is in `CLAUDE.md`.
+- **Commit messages** are the summary only, no tag or attribution (`CLAUDE.md`, *Git*). Sandra (`sandramwende`) was added as a collaborator on Dec 30, 2026 and can read and push.
 - **A push updates the website.** Since Dec 30, 2026, at Brian's request, the Vercel project `plush-planning` is connected to this repository. A push to `main` builds the site at Vercel and puts it live at https://plush-planning.vercel.app, usually within a minute. So **a push to `main` here is publishing**, to the people who hold the passphrase. The passphrase is kept at Vercel as a secret for that build. `site/README.md` has the details.
 
 ```bash

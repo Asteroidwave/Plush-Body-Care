@@ -45,6 +45,14 @@ cd "Plush Body Care" && vercel env add PLUSH_PASSPHRASE --environment production
 
 3. Push any change, or redeploy from the Vercel dashboard. Every device then asks for the new passphrase.
 
+## To test a change on any computer
+
+```bash
+cd "Plush Body Care/site" && npm ci && npm run try
+```
+
+That builds a trial copy locked with throwaway words and runs the full check on it. It needs no passphrase, so it works in Sandra's sessions and in the cloud. `npm run build` builds the real site and works only on Brian's Mac and at Vercel; anywhere else it stops with a message that says to use `npm run try`.
+
 ## To look at it without publishing
 
 ```bash
