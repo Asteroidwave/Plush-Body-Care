@@ -4,22 +4,29 @@ A private website that shows the plan files as pages. Built Dec 30, 2026 by Clau
 
 - **Address:** https://plush-planning.vercel.app
 - **Where it is hosted:** the Vercel project `plush-planning`, in the team "Ritho's projects". Brian chose that account on Dec 30, 2026 "for now".
-- **Who can open it:** anyone with the passphrase. It is in `site/.passphrase` on this Mac, and nowhere else. It is never committed and was never typed into a chat.
+- **Who can open it:** anyone with the passphrase. It is in `site/.passphrase` on this Mac and, since Dec 30, 2026, as a secret named `PLUSH_PASSPHRASE` in the Vercel project. It is never committed and was never typed into a chat.
+
+## To update the site
+
+**Push to GitHub.** That is all.
+
+```bash
+cd "Plush Body Care" && git add -A && git commit -m "What changed, in one line." && git push
+```
+
+Since Dec 30, 2026 the Vercel project is connected to the repository `Asteroidwave/Plush-Body-Care`. A push to `main` makes Vercel build the site and put it live, usually within a minute. Brian asked for this on Dec 30, 2026.
+
+- Vercel runs `npm ci`, then `npm run build && npm run check` in `site/`. If the check finds a problem (a page that does not unlock, a link that goes nowhere, a plan word readable outside the lock), the build fails and the live site stays as it was.
+- A push to any other branch makes a preview, which only someone signed in to the Vercel team can open.
+- The settings Vercel uses are in `site/vercel.json` (build command, output folder, the no-index header) and in the project (root directory `site`).
 
 ## How it works
 
 - `build.mjs` reads the markdown in `../business`, `../research`, `../prompts`, `../README.md` and `../PLAN.md` and writes the pages into `dist/`. **The markdown files stay the one source.** Change them, not the site.
-- Every page, the search index and the tracker download are encrypted with the passphrase before they leave this Mac. The browser unlocks them. Without the passphrase a visitor, or Vercel, sees only the lock screen.
+- Every page, the search index and the tracker download are encrypted with the passphrase while the site is built. The browser unlocks them. Without the passphrase a visitor sees only the lock screen.
+- `lock.json` holds the salt, which is not secret. It is committed so that every build locks the pages the same way, and a phone that remembers the passphrase keeps working after an update.
 - Search engines are told to stay out (a `noindex` header and `robots.txt`).
 - `check.mjs` proves each build: every page unlocks, every link and heading link lands, nothing from the plan is readable outside the lock.
-
-## To update the site after the plan files change
-
-```bash
-cd "Plush Body Care/site" && npm run deploy
-```
-
-That builds, checks and uploads. It needs the Vercel command-line tool signed in to the account (`vercel whoami`).
 
 A new plan file (March, April) needs one line in the `pages` list at the top of `build.mjs`.
 
@@ -27,17 +34,32 @@ A new plan file (March, April) needs one line in the `pages` list at the top of 
 
 ## To change the passphrase
 
-Open `site/.passphrase`, replace the words with at least four words of your own, save, and run the deploy command. Every device then asks for the new one.
+It lives in two places and both must change, or the site and this Mac disagree.
 
-## To look at it without deploying
+1. Open `site/.passphrase`, replace the words with at least four words of your own, and save.
+2. Store the same words at Vercel, without showing them:
+
+```bash
+cd "Plush Body Care" && vercel env add PLUSH_PASSPHRASE --environment production,preview --sensitive --force --yes --scope rithos-projects < site/.passphrase
+```
+
+3. Push any change, or redeploy from the Vercel dashboard. Every device then asks for the new passphrase.
+
+## To look at it without publishing
 
 ```bash
 cd "Plush Body Care/site" && PLUSH_PREVIEW_PASSPHRASE="any test words here" npm run build && npm run serve
 ```
 
-That makes a throwaway copy locked with the test words, at http://localhost:4173. The check refuses to pass a preview copy, so it cannot be deployed by mistake. Run `npm run build` again before deploying.
+That makes a throwaway copy locked with the test words, at http://localhost:4173. Run `npm run build` again afterwards so `dist/` holds the real one.
 
-## Two things to know
+## If GitHub or the connection is down
 
-- **Do not run `vercel link` in this folder again.** On Dec 30, 2026 it tied the new project to the Sandstones GitHub repository by itself, which would have published the repository's files on the next push. It was disconnected at once and nothing was deployed from it. The project must stay with no Git repository connected.
+`npm run deploy` in `site/` still works from this Mac: it builds and checks here, then uploads the source from the folder above for Vercel to build. It needs the Vercel command-line tool signed in (`vercel whoami`).
+
+## Things to know
+
+- **The Vercel project must stay connected to `Asteroidwave/Plush-Body-Care` and nothing else.** On Dec 30, 2026 `vercel link` tied the new project to the Sandstones repository by itself, which would have published that repository's files on the next push. It was disconnected at once and nothing was deployed from it. Do not run `vercel link` in this folder; the link file is `.vercel/project.json` at the top of the Plush folder.
+- **The passphrase is now also held by Vercel,** as a secret that cannot be read back. That was the price of building there: anyone who can change the Vercel project could build the pages unlocked. Before this, only this Mac held it.
+- `.vercelignore` lists what the Vercel tool must never upload from this Mac. The passphrase file is on it.
 - The lock is only as strong as the passphrase. Five random words is strong. A short or guessable phrase is not, because someone who has the address can try phrases on their own computer.

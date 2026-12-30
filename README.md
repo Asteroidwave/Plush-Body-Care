@@ -166,10 +166,10 @@ Sources: [YesStyle's Knock page](https://www.yesstyle.com/en/knock/list.html/bpt
 
 - **The repository:** https://github.com/Asteroidwave/Plush-Body-Care, private, on Brian's GitHub account. Made on Dec 30, 2026 at Brian's request, from this folder alone. GitHub does not allow spaces in a name, so "Plush Body Care" became `Plush-Body-Care`.
 - **It is separate from Sandstones.** The folder still sits inside the Sandstones project on this Mac, but it has its own `.git`, and the Sandstones repository lists `Plush Body Care/` in its `.gitignore`. A push here publishes nothing: the Sandstones site and its `main` branch are untouched.
-- **What is not in it:** the site's passphrase (`site/.passphrase`), the built pages (`site/dist`), `node_modules`, and the Vercel link (`site/.vercel`). A fresh copy from GitHub therefore cannot deploy the site until the passphrase file is put back.
-- **Keeping it current.** Brian said on Dec 30, 2026: "we will update it regularly". Claude's reading of that: when a piece of Plush work is finished, commit it and push it, and run `npm run deploy` in `site/` if a plan file changed. If Brian means something else, his word replaces this line.
+- **What is not in it:** the site's passphrase (`site/.passphrase`), the built pages (`site/dist`), `node_modules`, and the Vercel link (`.vercel`). A fresh copy from GitHub can still update the site by pushing, since Vercel holds the passphrase; it cannot build the real site locally until the passphrase file is put back.
+- **Keeping it current.** Brian said on Dec 30, 2026: "we will update it regularly". Claude's reading of that: when a piece of Plush work is finished, commit it and push it. If Brian means something else, his word replaces this line.
 - **Commit messages** follow `../../.cursor/rules/commit-messages.mdc`: the summary only, no tag or attribution.
-- **Vercel is not connected to this repository.** The site is uploaded from this Mac by `npm run deploy`, because the pages are locked with the passphrase before they leave it. Connecting the two would mean keeping the passphrase at Vercel; that has not been asked for.
+- **A push updates the website.** Since Dec 30, 2026, at Brian's request, the Vercel project `plush-planning` is connected to this repository. A push to `main` builds the site at Vercel and puts it live at https://plush-planning.vercel.app, usually within a minute. So **a push to `main` here is publishing**, to the people who hold the passphrase. The passphrase is kept at Vercel as a secret for that build. `site/README.md` has the details.
 
 ```bash
 cd "Plush Body Care" && git add -A && git commit -m "What changed, in one line." && git push

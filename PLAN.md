@@ -165,8 +165,9 @@ Asked for on Dec 30, 2026: the seasons from January to April, a theme and an off
 | S.4 | The set-up week, Dec 31 to Jan 7 (`business/january-2027.md`): accounts, the till, packaging, delivery prices, creators, the tracker sheet. | todo |
 | S.5 | Fix the prices once the parcel has cleared customs, about Jan 15. | todo |
 | S.6 | `business/february-2027.md`, in the same depth as January. Written Dec 30, 2026 at Brian's request, before any sale, on the "about one sale a day" assumption. **Revise it on Jan 31 with the real count.** | done |
-| S.10 | A private website holding the whole plan, on Vercel: https://plush-planning.vercel.app, built Dec 30, 2026 (`site/`). Still to do: Brian and Sandy open it on their phones with the passphrase; run `npm run deploy` in `site/` whenever the plan files change. | done |
+| S.10 | A private website holding the whole plan, on Vercel: https://plush-planning.vercel.app, built Dec 30, 2026 (`site/`). Still to do: Brian and Sandy open it on their phones with the passphrase; push to GitHub whenever the plan files change (S.12). | done |
 | S.11 | The Plush folder is its own private GitHub repository: https://github.com/Asteroidwave/Plush-Body-Care, made Dec 30, 2026. Commit and push when a piece of Plush work is finished (`README.md`, *Git and GitHub*). | done |
+| S.12 | A push to `main` updates the website by itself: the Vercel project is connected to the Plush repository and builds there, with the passphrase kept at Vercel as a secret. Done Dec 30, 2026 at Brian's request. | done |
 | S.9 | `business/march-2027.md` by Feb 22 and `business/april-2027.md` by Mar 22, each with the month before's numbers. | todo |
 | S.7 | Gate 2, Sun Jan 31: count, then place order 2 (`business/stock-and-money.md`). | todo |
 | S.8 | A tracker for stock and orders: `business/plush-tracker.xlsx`, built Dec 30, 2026. Still to do: Sandy uploads it to her Google Drive and opens it in Google Sheets; that first opening is the real test (see `PROGRESS.md`). | done |

@@ -10,8 +10,8 @@ Newest first. Add an entry each time you stop: the date, who, what was done, wha
 - **Higgsfield:** connected and tested (entries below). Food panels work on Seedream 4.5; the product in a scene keeps its lettering on Nano Banana 2.1, for the 300 ml toners and both body butters. An open jar, a cosy scene from a mood photo, and the toner and butter together in one picture also work (entries below). 928.5 credits left on Dec 30. **Spend as few credits as possible: they must last the month.** Not yet tested: the minis, the boxed sets, the washes.
 - **Still open with Brian and Sandy:** `PLAN.md`, step 0.1.
 - **Selling (Track C):** the plan for January to April 2027 is written in `business/`; start at `business/quarter-1-2027.md`. Next there: Sandy and Brian answer its eleven questions; the set-up week runs Dec 31 to Jan 7; prices are fixed when the parcel clears about Jan 15; `business/february-2027.md` is written by about Jan 25. **The biggest open risk is customs on the first parcel** (`business/stock-and-money.md`).
-- **GitHub:** this folder is its own private repository, https://github.com/Asteroidwave/Plush-Body-Care. Commit and push when a piece of work is finished (`README.md`, *Git and GitHub*).
-- **The planning website is live:** https://plush-planning.vercel.app, locked with the passphrase in `site/.passphrase`. Rebuild and upload with `npm run deploy` in `site/` after the plan files change (entry below).
+- **GitHub:** this folder is its own private repository, https://github.com/Asteroidwave/Plush-Body-Care. **A push to `main` now updates the website by itself.** Commit and push when a piece of work is finished (`README.md`, *Git and GitHub*).
+- **The planning website is live:** https://plush-planning.vercel.app, locked with the passphrase in `site/.passphrase`. It updates when `main` is pushed to GitHub.
 - **Tracker and February:** `business/plush-tracker.xlsx` and `business/february-2027.md` are written (entry below). The tracker has not been opened in Excel or Google Sheets yet. February is written on assumptions and is revised on Jan 31.
 
 ## 2026-12-30, Claude Code: the Caramelt toner and butter together
@@ -74,6 +74,38 @@ The two mood photos are in the Higgsfield library as `4cb4238f-e8d0-4871-a253-73
 - The sizes given in the prompts (jar about 6 cm tall and 9 cm wide, bottle about 16 cm tall) were estimated, not measured.
 - Nothing was compared with a real jar or bottle, or looked at on a phone.
 - The first-try toner picture is still in the Higgsfield library. It was not deleted.
+
+## 2026-12-30, Claude Code: a push now updates the website
+
+The same chat as the entries below.
+
+**Asked for:** Claude offered to connect Vercel to the new repository so that a push updates the website; Brian said yes.
+
+**Done**
+
+- The builder takes the passphrase from a secret, `PLUSH_PASSPHRASE`, when it runs at Vercel, and refuses to build there without it. On this Mac it still reads `site/.passphrase`.
+- The passphrase was stored in the Vercel project as a sensitive value for production and preview, piped from the file. It was not shown, and Vercel does not give it back.
+- `site/vercel.json` now holds the build command (`npm run build && npm run check`), the output folder and the no-index header. The project's root directory is `site`.
+- The Vercel link moved to `.vercel/` at the top of the Plush folder (ignored by git). `.vercelignore` lists what must never be uploaded, the passphrase file first.
+- The project is connected to `Asteroidwave/Plush-Body-Care`, production branch `main`.
+- `site/README.md` is rewritten around the new routine: push, and the site updates.
+
+**Checked, and how**
+
+- A trial build at Vercel, as a preview, before connecting anything: the log shows 21 pages built and the check passing; the upload held no passphrase file and no `node_modules`; the page it built opens with the passphrase on this Mac and uses the same salt, so devices that remember the passphrase keep working.
+- After connecting, the commit `c9a3c15` was pushed and Vercel built it to production by itself; it was ready within about six seconds of the first look.
+- The live site afterwards: pages return; `/vercel.json`, `/build.mjs` and `/.passphrase` return the not-found page; the no-index header is set; three pages open with the passphrase and show no plan words outside the lock.
+- The project's Git link reads `Asteroidwave/Plush-Body-Care`, not the Sandstones repository.
+
+**Not checked**
+
+- A push to a branch other than `main` (it should make a preview that needs a Vercel sign-in).
+- A build that fails the check, to see the live site left alone. Vercel does not publish a failed build; this was not tried.
+- Changing the passphrase by the new two-step routine.
+
+**Changed for the worse, knowingly**
+
+- Until tonight only this Mac held the passphrase, and Vercel received pages already locked. Now Vercel holds it as a secret. Brian was told this before he said yes.
 
 ## 2026-12-30, Claude Code: Plush gets its own GitHub repository
 
